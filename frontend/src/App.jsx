@@ -3,7 +3,7 @@ import Register from './components/Register';
 import OTPVerification from './components/OTPVerification';
 import Login from './components/Login';
 import Home from './components/Home';
-
+import AuthSuccess from './components/AuthSuccess';
 const App = () => {
   const [page, setPage] = useState('register');
   const [emailForOtp, setEmailForOtp] = useState(null);
@@ -27,6 +27,8 @@ const App = () => {
       {page === 'otp' && <OTPVerification email={emailForOtp} onVerified={handleVerified} />}
       {page === 'login' && <Login onLogin={handleLogin} />}
       {page === 'home' && <Home />}
+      {page === 'authsuccess' && <AuthSuccess onSuccess={() => setPage('login')} />}
+      
     </>
   );
 };

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import axios from '../api';
-
+import './Register.css'; // External CSS for styling
+import Google from '../assets/google.png';
 const Register = ({ onOtpSent }) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -18,24 +19,42 @@ const Register = ({ onOtpSent }) => {
   };
 
   return (
-    <form onSubmit={handleSubmit}>
-      <input 
-        type="email" 
-        placeholder="Email" 
-        value={email} 
-        onChange={e => setEmail(e.target.value)} 
-        required 
-      />
-      <input 
-        type="password" 
-        placeholder="Password" 
-        value={password} 
-        onChange={e => setPassword(e.target.value)} 
-        required 
-      />
-      <button type="submit">Register</button>
-      {error && <p style={{color: 'red'}}>{error}</p>}
-    </form>
+    <div className="register-container">
+      <form className="register-form" onSubmit={handleSubmit}>
+        <h2>Create Account</h2>
+        <p className="subtitle">Join us and get started</p>
+
+        <input
+          type="email"
+          placeholder="Email"
+          value={email}
+          onChange={e => setEmail(e.target.value)}
+          required
+          className="input-field"
+        />
+        <input
+          type="password"
+          placeholder="Password"
+          value={password}
+          onChange={e => setPassword(e.target.value)}
+          required
+          className="input-field"
+        />
+
+        
+
+        <div className="button-stack">
+  <button type="submit" className="register-button">Register</button>
+
+  <button onClick={()=>window.open("http://localhost:5000/auth/google", "_self")} className="google-button" type="button">
+    <img src={Google} alt="Google logo" className="google-icon" />
+    Login with Google
+  </button>
+</div>
+
+        {error && <p className="error-message">{error}</p>}
+      </form>
+    </div>
   );
 };
 
